@@ -16,6 +16,7 @@ import { JourneySection } from "./components/JourneySection";
 import { TestimonialsSection } from "./components/TestimonialsSection";
 import { FaqSection } from "./components/FaqSection";
 import { ContactSection } from "./components/ContactSection";
+import { ConnectSection } from "./components/ConnectSection";
 import { Footer } from "./components/Footer";
 import { FloatingWhatsApp } from "./components/FloatingWhatsApp";
 
@@ -36,6 +37,7 @@ export default function App() {
           <TestimonialsSection />
           <FaqSection />
           <ContactSection />
+          <ConnectSection />
         </main>
         <Footer />
         <FloatingWhatsApp />

@@ -76,12 +76,12 @@ export function Footer() {
                 </a>
               ) : (
                 <a
-                  href="#contact"
-                  title={SITE_CONFIG.contact.socials.instagramNote}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 border border-[#F8F6F0]/15 text-xs text-[#E8E3D8]/65 hover:border-[#C5A04D]/60 transition-colors"
+                  href="#connect"
+                  aria-label="Scan Disha Construction And Consultancy Instagram QR code"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 border border-[#F8F6F0]/20 hover:border-[#C5A04D] text-xs font-medium text-[#E8E3D8] hover:text-[#C5A04D] transition-colors"
                 >
-                  <Instagram className="w-4 h-4 text-[#C5A04D]" />
-                  Instagram (Handle Pending)
+                  <Instagram className="w-4 h-4" />
+                  Instagram QR
                 </a>
               )}
             </div>

@@ -21,12 +21,13 @@ export function ServicesSection() {
             </h2>
           </div>
           <p className="text-sm sm:text-base text-[#282828]/85 max-w-md leading-relaxed">
-            Six specialized services covering house plans, 2D/3D architecture, interiors, exteriors,
-            Vastu consultancy, and construction planning.
+            Eight specialized services—House Plan, Interior, Exterior, Premium Villas, Architecture,
+            Vastu Consultant, Turnkey Project, and Map Approval—led by Er. Imtiyaz Ahmad, M.Tech
+            (Structural Engineer).
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {SERVICES_DATA.map((service, idx) => {
             const serviceWhatsAppUrl = buildWhatsAppUrl(
               `Hello ${SITE_CONFIG.brandName}, I visited your website and would like to enquire about your ${service.title} service.`
@@ -63,40 +64,58 @@ export function ServicesSection() {
                     )}
                   </div>
 
-                  <div className="p-5 sm:p-7 pb-4 sm:pb-5">
-                    <div className="flex items-baseline justify-between gap-4 mb-2">
+                  <div className="p-5 pb-4">
+                    <div className="flex items-baseline justify-between gap-2 mb-2">
                       <span className="text-xs font-semibold tracking-widest text-[#C5A04D] tabular-nums">
                         SERVICE {service.index}
                       </span>
-                      <span className="text-xs text-[#282828]/65">Disha Consultancy</span>
+                      <span className="text-[11px] text-[#282828]/65">Disha Consultancy</span>
                     </div>
 
-                    <h3 className="font-serif text-xl sm:text-2xl text-[#171717] mb-2">{service.title}</h3>
-                    <p className="text-sm text-[#282828]/85 leading-relaxed mb-5">
+                    <h3 className="font-serif text-xl text-[#171717] mb-2">{service.title}</h3>
+                    <p className="text-[13px] text-[#282828]/85 leading-relaxed mb-3 line-clamp-4">
                       {service.description}
                     </p>
 
-                    <div className="pt-4 border-t border-[#171717]/10">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#171717]/60 mb-2.5">
+                    {service.philosophyText && (
+                      <p className="text-xs italic text-[#171717] bg-[#E8E3D8]/65 border-l-2 border-[#C5A04D] px-3 py-2 mb-4 leading-snug">
+                        “{service.philosophyText}”
+                      </p>
+                    )}
+
+                    <div className="pt-3.5 border-t border-[#171717]/10">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#171717]/60 mb-2">
                         Service Scope
                       </p>
-                      <ul className="grid grid-cols-1 gap-1.5 text-sm text-[#282828]">
-                        {service.deliverables.map((item) => (
-                          <li key={item} className="flex items-center gap-2">
-                            <span className="w-1 h-1 bg-[#C5A04D] shrink-0" aria-hidden="true" />
+                      <ul className="grid grid-cols-1 gap-1.5 text-[13px] text-[#282828]">
+                        {service.deliverables.slice(0, 6).map((item) => (
+                          <li key={item} className="flex items-start gap-2">
+                            <span
+                              className="w-1 h-1 bg-[#C5A04D] shrink-0 mt-2"
+                              aria-hidden="true"
+                            />
                             <span>{item}</span>
                           </li>
                         ))}
                       </ul>
+                      {service.deliverables.length > 6 && (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedService(service)}
+                          className="mt-2.5 text-[11px] font-semibold text-[#C5A04D] hover:text-[#171717] transition-colors cursor-pointer"
+                        >
+                          + {service.deliverables.length - 6} more scope items · View all
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>
 
-                <div className="px-5 sm:px-7 py-4 sm:py-5 border-t border-[#171717]/10 flex flex-wrap items-center justify-between gap-3">
+                <div className="px-5 py-4 border-t border-[#171717]/10 flex flex-wrap items-center justify-between gap-2.5">
                   <button
                     type="button"
                     onClick={() => setSelectedService(service)}
-                    className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#171717] hover:text-[#C5A04D] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#171717] hover:text-[#C5A04D] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Explore Service
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -106,7 +125,7 @@ export function ServicesSection() {
                     href={serviceWhatsAppUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-medium text-[#171717] border border-[#171717]/20 hover:border-[#171717] hover:bg-[#171717] hover:text-[#F8F6F0] px-3 sm:px-3.5 py-2 transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#171717] border border-[#171717]/20 hover:border-[#171717] hover:bg-[#171717] hover:text-[#F8F6F0] px-2.5 py-1.5 transition-colors whitespace-nowrap shrink-0"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
                     WhatsApp Enquiry
@@ -154,16 +173,39 @@ export function ServicesSection() {
             </div>
 
             <div className="mt-6 space-y-6">
-              <p className="text-base text-[#282828] leading-relaxed">
-                {selectedService.detailedScope.overview}
-              </p>
+              <div className="space-y-3">
+                <p className="text-base text-[#282828] leading-relaxed">
+                  {selectedService.detailedScope.overview}
+                </p>
+                {selectedService.secondaryDescription && (
+                  <p className="text-sm sm:text-base text-[#282828]/85 leading-relaxed">
+                    {selectedService.secondaryDescription}
+                  </p>
+                )}
+              </div>
+
+              {selectedService.philosophyText && (
+                <div className="bg-[#171717] text-[#F8F6F0] p-5 border-l-4 border-[#C5A04D]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C5A04D] mb-1.5">
+                    {selectedService.philosophyLabel || "Our Design Philosophy"}
+                  </p>
+                  <p className="font-serif text-lg sm:text-xl leading-snug text-[#F8F6F0]">
+                    {selectedService.philosophyText}
+                  </p>
+                  {selectedService.promiseTagline && (
+                    <p className="mt-2 text-xs font-semibold tracking-[0.14em] uppercase text-[#C5A04D]">
+                      {selectedService.promiseTagline}
+                    </p>
+                  )}
+                </div>
+              )}
 
               <div>
-                <h4 className="font-serif text-lg text-[#171717] mb-3">Included Offerings</h4>
+                <h4 className="font-serif text-lg text-[#171717] mb-3">Complete Service Scope</h4>
                 <div className="grid sm:grid-cols-2 gap-2.5 text-sm text-[#282828]">
                   {selectedService.deliverables.map((d) => (
-                    <div key={d} className="flex items-center gap-2 py-1">
-                      <Check className="w-4 h-4 text-[#C5A04D] shrink-0" />
+                    <div key={d} className="flex items-start gap-2 py-1">
+                      <Check className="w-4 h-4 text-[#C5A04D] shrink-0 mt-0.5" />
                       <span>{d}</span>
                     </div>
                   ))}

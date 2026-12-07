@@ -26,7 +26,7 @@ const INITIAL_FORM: FormState = {
   name: "",
   mobile: "",
   email: "",
-  serviceRequired: "House Plan",
+  serviceRequired: "Premium House Plan Design",
   location: "",
   plotSize: "",
   message: "",
@@ -362,13 +362,13 @@ export function ContactSection() {
                       Instagram
                     </a>
                   ) : (
-                    <span
-                      title={SITE_CONFIG.contact.socials.instagramNote}
-                      className="inline-flex items-center gap-2 border border-[#171717]/15 bg-[#F8F6F0]/70 px-3.5 py-2 text-xs text-[#282828]/75"
+                    <a
+                      href="#connect"
+                      className="inline-flex items-center gap-2 border border-[#171717]/20 hover:border-[#C5A04D] bg-[#F8F6F0] px-3.5 py-2 text-xs font-semibold text-[#171717] transition-colors"
                     >
                       <Instagram className="w-3.5 h-3.5 text-[#C5A04D]" />
-                      Instagram (Handle Pending Confirmation)
-                    </span>
+                      Instagram QR
+                    </a>
                   )}
                 </div>
               </div>

@@ -13,7 +13,11 @@ export interface ServiceItem {
   title: string;
   tagline: string;
   description: string;
+  secondaryDescription?: string;
   deliverables: string[];
+  philosophyLabel?: string;
+  philosophyText?: string;
+  promiseTagline?: string;
   image?: string;
   diagramType?: "houseplan" | "architectural" | "vastu" | "elevation";
   detailedScope: {
@@ -106,7 +110,7 @@ export const SITE_CONFIG = {
   aboutImage: "/src/assets/images/about_architectural_studio_1796580623181.jpg",
   aboutHeading: "Thoughtful Designs. Strong Foundations. Beautiful Spaces.",
   aboutDescription:
-    "Disha Construction And Consultancy is focused on architectural planning and designing spaces that reflect the vision and requirements of our clients. From house planning and architectural design to interior and exterior design, we aim to provide comprehensive solutions for creating functional and beautiful spaces.",
+    "Disha Construction & Consultancy is dedicated to creating exceptional spaces that reflect the vision, lifestyle, and requirements of our clients. From innovative house planning and elegant interior and exterior design to Modern & Premium Villa Design, we offer comprehensive solutions for beautiful, functional, and luxurious living spaces. Our focus is on combining modern aesthetics, comfort, quality, and timeless elegance in every project.",
   contact: {
     phoneDisplay: "+91 70045 22371",
     phoneHref: "tel:+917004522371",
@@ -130,26 +134,37 @@ export const SERVICES_DATA: ServiceItem[] = [
   {
     id: "house-plan",
     index: "01",
-    title: "House Plan",
-    tagline: "Practical, light-filled residential layouts tailored to your family.",
+    title: "Premium House Plan Design",
+    tagline: "Every Space Has a Purpose. Every Home Tells a Story.",
     description:
-      "Customized residential house plans designed around plot dimensions, natural ventilation, circulation flow, and day-to-day family living.",
+      "We create thoughtfully crafted residential floor plans that blend architectural elegance, intelligent space utilization, and everyday functionality. Each design is customized to your plot dimensions, family lifestyle, personal preferences, and future requirements.",
+    secondaryDescription:
+      "Our approach focuses on seamless room connectivity, privacy, natural lighting, ventilation, Vastu principles, and efficient space planning — ensuring every corner of your home serves a meaningful purpose.",
     deliverables: [
-      "Residential House Plans",
-      "Floor Plan Design",
-      "Space Planning",
-      "Functional Layouts",
-      "Customized House Planning",
+      "Custom Residential House Planning",
+      "Premium 2D Architectural Floor Plans",
+      "Intelligent Space Planning & Optimization",
+      "Lifestyle-Oriented Room Layouts",
+      "Vastu-Based Architectural Planning",
+      "Kitchen, Dining & Living Space Coordination",
+      "Bedroom Privacy & Comfort Planning",
+      "Furniture Layout & Space Arrangement",
+      "Natural Lighting & Cross-Ventilation Planning",
+      "Functional Circulation & Accessibility",
+      "Storage, Utility & Service Area Planning",
+      "Future-Ready Residential Layouts",
     ],
+    philosophyLabel: "Our Design Philosophy",
+    philosophyText: "Every Space Has a Purpose. Every Home Tells a Story.",
     diagramType: "houseplan",
     detailedScope: {
       overview:
-        "Every plot carries unique solar orientation, road access, and family needs. We craft clear, build-ready floor plans that eliminate wasted passages and maximize usable living area.",
+        "We create thoughtfully crafted residential floor plans that blend architectural elegance, intelligent space utilization, and everyday functionality. Each design is customized to your plot dimensions, family lifestyle, personal preferences, and future requirements.",
       standards: [
-        "Detailed room dimensions, furniture zoning, and circulation checks",
-        "Natural daylighting and cross-ventilation orientation",
-        "Parking, staircase, and utility placement tailored to plot width",
-        "Iterative plan revisions aligned with client feedback",
+        "Detailed room dimensions, furniture layout, and circulation checks",
+        "Seamless room connectivity balanced with bedroom privacy and comfort",
+        "Natural daylighting, cross-ventilation orientation, and Vastu planning",
+        "Storage, utility, and future-ready spatial coordination",
       ],
       timelineNote: "Schedule and scope confirmed during initial requirement consultation.",
     },
@@ -158,94 +173,166 @@ export const SERVICES_DATA: ServiceItem[] = [
     id: "architectural-designing",
     index: "02",
     title: "Architectural Designing",
-    tagline: "Cohesive 2D precision and photorealistic 3D architectural vision.",
+    tagline: "Where Vision Meets Architecture. Where Design Becomes Reality.",
     description:
-      "Complete architectural drawings, 2D floor plans, and modern 3D elevations turning conceptual space planning into buildable design documentation.",
+      "We deliver comprehensive architectural design solutions that transform your vision into distinctive, functional, and aesthetically refined spaces. From conceptual planning to detailed architectural drawings and realistic 3D visualizations, every design is thoughtfully developed to balance modern aesthetics, structural considerations, space efficiency, and practical construction requirements.",
+    secondaryDescription:
+      "Our design philosophy combines creativity, precision, and innovation to create timeless architectural spaces tailored to your lifestyle and aspirations.",
     deliverables: [
-      "Architectural Drawings",
-      "2D Floor Plans",
-      "3D Elevation",
-      "Modern House Designs",
-      "Building Layout Planning",
+      "Comprehensive Architectural Drawings",
+      "Detailed 2D Floor Plans",
+      "Premium 3D Front Elevation Designs",
+      "Modern & Contemporary House Designs",
+      "Building Layout & Site Planning",
+      "Exterior Architectural Designing",
+      "Front Facade & Elevation Development",
+      "Building Sections & Detailed Drawings",
+      "Residential Architectural Concepts",
+      "Customized Design Solutions",
     ],
+    philosophyLabel: "Our Design Philosophy",
+    philosophyText: "Where Vision Meets Architecture. Where Design Becomes Reality.",
     diagramType: "architectural",
     detailedScope: {
       overview:
-        "Our architectural designing practice bridges aesthetic proportion with construction clarity—producing working drawings and exterior elevation visualizations before execution starts.",
+        "We deliver comprehensive architectural design solutions that transform your vision into distinctive, functional, and aesthetically refined spaces. From conceptual planning to detailed architectural drawings and realistic 3D visualizations, every design is thoughtfully developed to balance modern aesthetics, structural considerations, space efficiency, and practical construction requirements.",
       standards: [
-        "Accurate 2D working plans for masonry, openings, and levels",
-        "Photorealistic 3D elevation modeling with material & lighting studies",
-        "Modern residential and contemporary building layout planning",
-        "Coordinated structural and elevation alignment",
+        "Comprehensive 2D working plans, building sections, and site layouts",
+        "Premium 3D front elevation designs and facade articulation",
+        "Structural coordination led by Er. Imtiyaz Ahmad (M.Tech Structural Engineer)",
+        "Customized residential and contemporary architectural concepts",
       ],
       timelineNote: "Delivered sequentially across concept, 2D working, and 3D stages.",
     },
   },
   {
-    id: "interior-design",
+    id: "interior",
     index: "03",
-    title: "Interior Design",
-    tagline: "Calm, functional interiors crafted around your lifestyle.",
+    title: "Interior",
+    tagline: "Modern, elegant interiors crafted around comfort and lifestyle.",
     description:
-      "Thoughtful living rooms, bedrooms, modular kitchens, false ceilings, and layered lighting planned to optimize every square foot indoors.",
+      "Thoughtful living rooms, bedrooms, luxury wardrobes, modular kitchens, false ceilings, and designer lighting with sophisticated colour palettes.",
     deliverables: [
-      "Living Room Interiors",
-      "Bedroom Interiors",
-      "Modular Kitchen",
-      "False Ceiling",
-      "Lighting Design",
-      "Space Optimization",
+      "Living & Bedroom Interiors",
+      "Modular Kitchen & Wardrobes",
+      "False Ceiling Design",
+      "Designer Lighting",
+      "Premium Surface Finishes",
     ],
-    image: "/src/assets/images/service_luxury_interiors_1796580623279.jpg",
+    image: "/assets/projects/interior_living_lounge.png",
     detailedScope: {
       overview:
-        "From cohesive material palettes and bespoke storage joinery to warm ambient lighting, our interior designs harmonize comfort, utility, and refined aesthetics.",
+        "From cohesive material palettes and bespoke storage joinery to warm ambient lighting, our interior designs harmonize comfort, utility, and refined luxury.",
       standards: [
-        "Living room & dining spatial styling with bespoke TV and display units",
+        "Living room & dining spatial styling with bespoke TV and display niches",
         "Ergonomic modular kitchen layouts and bedroom wardrobe planning",
         "False ceiling profiles integrated with cove, ambient, and task lighting",
-        "Smart space optimization for compact and spacious residences alike",
+        "Curated wall finishes, marble cladding, and colour coordination",
       ],
       timelineNote: "Interior concepts can begin alongside structural or finishing stages.",
     },
   },
   {
-    id: "exterior-design",
+    id: "exterior",
     index: "04",
-    title: "Exterior Design",
+    title: "Exterior",
     tagline: "Distinctive modern building facades and lasting curb presence.",
     description:
-      "Contemporary building elevations, front elevation articulation, facade detailing, and balanced exterior colour combinations engineered for weather durability.",
+      "Contemporary 3D front elevations, cantilever articulation, facade detailing, compound gates, and weather-resilient exterior colour schemes.",
     deliverables: [
-      "Modern Building Elevations",
-      "Front Elevation",
+      "3D Front Elevation",
+      "Modern Facade Design",
       "Exterior Finishing",
-      "Facade Design",
+      "Boundary & Gate Detailing",
       "Exterior Colour Combinations",
     ],
-    image: "/src/assets/images/project_duplex_residence_1796580623750.jpg",
+    image: "/assets/projects/elev_disha_brick_3story.png",
     detailedScope: {
       overview:
         "Your building's exterior sets its architectural signature. We compose balanced volumes, projections, louvers, cladding textures, and colour schemes that age gracefully.",
       standards: [
         "3D front and corner elevation studies with proportional detailing",
-        "Material specification across stone cladding, wood louvers, and textures",
-        "Curated exterior colour palettes tested for daylight balance",
+        "Material specification across brick/stone cladding, wood soffits, and CNC screens",
+        "Curated exterior colour palettes tested for daylight and night lighting balance",
         "Weather-resilient balcony railings, pergolas, and boundary treatments",
       ],
       timelineNote: "Finalized prior to superstructure masonry and exterior plastering.",
     },
   },
   {
-    id: "vastu-consultancy",
+    id: "premium-villas",
     index: "05",
-    title: "Vastu Consultancy",
+    title: "Premium Villas",
+    tagline: "Bespoke modern luxury villas uniting aesthetics and serenity.",
+    description:
+      "Custom-planned luxury villas featuring cantilevered terraces, double-height glazing, landscaped court decks, natural stone, and timber louvers.",
+    deliverables: [
+      "Modern & Premium Villa Design",
+      "Cantilever & Double-Height Spaces",
+      "Terrace Pergolas & Decks",
+      "Custom Landscape Integration",
+      "Bespoke Elevation Styling",
+    ],
+    image: "/assets/projects/ext_timber_stone_villa.png",
+    detailedScope: {
+      overview:
+        "Designed for homeowners seeking signature residential architecture—uniting sculptural geometry, sunlit indoor-outdoor living, and timeless material craft.",
+      standards: [
+        "Custom villa zoning with formal lounges, courtyards, and private suites",
+        "Signature facade palettes combining stone, timber louvers, and grid glazing",
+        "Coordinated driveway porch, boundary uplighting, and garden plinth levels",
+        "Integrated interior and exterior detailing from concept to completion",
+      ],
+      timelineNote: "Dedicated concept, 3D visualization, and structural design workflow.",
+    },
+  },
+  {
+    id: "map-approval",
+    index: "06",
+    title: "End-to-End Building Map Approval",
+    tagline: "From Drawing to Approval – We Handle Everything, You Stay Stress-Free.",
+    description:
+      "From initial planning to final map sanction, we take care of the entire building approval process on your behalf. Our team manages the preparation of architectural drawings, required documentation, application submission, and coordination with the concerned Municipal Authority.",
+    secondaryDescription:
+      "You don't need to visit multiple offices or worry about complicated procedures. We handle the process from start to finish, keeping you informed at every stage.",
+    deliverables: [
+      "Complete Building Map Preparation",
+      "Municipal Building Plan Approval",
+      "Architectural Drawings & Documentation",
+      "Application Filing & Submission",
+      "Municipal Authority Coordination",
+      "Building Bye-Laws & Setback Compliance",
+      "Approval Process Follow-up",
+      "Technical Clarifications & Revisions",
+      "End-to-End Map Sanction Assistance",
+    ],
+    philosophyLabel: "Our Promise",
+    philosophyText: "From Drawing to Approval – We Handle Everything, You Stay Stress-Free.",
+    promiseTagline: "ONE TEAM. ONE RESPONSIBILITY. COMPLETE APPROVAL ASSISTANCE.",
+    image: "/assets/projects/struct_g2_column_layout.png",
+    detailedScope: {
+      overview:
+        "From initial planning to final map sanction, we take care of the entire building approval process on your behalf. Our team manages the preparation of architectural drawings, required documentation, application submission, and coordination with the concerned Municipal Authority.",
+      standards: [
+        "Complete municipal building map preparation & setback/bye-laws compliance",
+        "Application filing, submission, and municipal authority coordination",
+        "Technical clarifications, follow-ups, and drawing revisions handled end-to-end",
+        "Technical sign-off coordination led by Er. Imtiyaz Ahmad (M.Tech Structural Engineer)",
+      ],
+      timelineNote: "Sanction scope and authority fees confirmed per municipal jurisdiction.",
+    },
+  },
+  {
+    id: "vastu-consultant",
+    index: "07",
+    title: "Vastu Consultant",
     tagline: "Balanced directional planning aligned with modern architecture.",
     description:
-      "Practical Vastu-based planning, room placement consultation, and layout guidance integrated naturally into contemporary residential designs.",
+      "Practical Vastu-compliant planning, directional entrance zoning, room placement consultation, and layout guidance woven naturally into contemporary designs.",
     deliverables: [
-      "Vastu-Based Planning",
+      "Vastu-Compliant Planning",
       "Room Placement Consultation",
+      "Entrance & Kitchen Zoning",
       "Layout Guidance",
     ],
     diagramType: "vastu",
@@ -262,28 +349,28 @@ export const SERVICES_DATA: ServiceItem[] = [
     },
   },
   {
-    id: "construction-consultancy",
-    index: "06",
-    title: "Construction And Consultancy",
-    tagline: "Structured planning, approvals, estimation, and site execution.",
+    id: "turnkey-project",
+    index: "08",
+    title: "Turnkey Project",
+    tagline: "Complete concept-to-completion construction execution.",
     description:
-      "Complete residential construction, project estimation, building approval assistance, and end-to-end construction consultancy under clear communication.",
+      "End-to-end residential and commercial project execution covering planning, estimation, foundation-to-roof construction, finishing, and handover.",
     deliverables: [
-      "Residential Construction",
-      "Construction Planning",
-      "Building Approval Assistance",
-      "Project Estimation",
-      "Complete Construction Consultancy",
+      "End-to-End Turnkey Construction",
+      "Construction Planning & Scheduling",
+      "Project Cost Estimation",
+      "Site Supervision & Quality Control",
+      "Interior & Exterior Completion",
     ],
-    image: "/src/assets/images/service_turnkey_construction_1796580622634.jpg",
+    image: "/assets/projects/const_rcc_brick_site.png",
     detailedScope: {
       overview:
-        "We support homeowners through planning, estimation, statutory approvals, and residential construction—providing disciplined supervision and transparent guidance at every step.",
+        "A single accountable team guiding your project from initial soil excavation and RCC superstructure through plumbing, electrical, interiors, and final handover.",
       standards: [
         "Detailed construction planning and milestone scheduling",
-        "Drawing preparation and building approval assistance",
-        "Transparent project estimation and itemized scope clarity",
-        "Supervised residential construction from foundation to handover",
+        "Transparent itemized project estimation and material specifications",
+        "Supervised RCC framing, masonry, and MEP execution",
+        "Coordinated handover with quality walkthroughs at every milestone",
       ],
       timelineNote: "Project timelines and execution phases defined per approved drawings.",
     },
@@ -1123,18 +1210,68 @@ export interface OpeningPhotoItem {
 
 export const OPENING_GALLERY: OpeningPhotoItem[] = [
   {
+    id: "opening-group-exterior",
+    src: "/assets/aistudio/image_4e3f6494.png",
+    caption: "Well-Wishers & Dignitaries Outside Disha Construction And Consultancy on Opening Day",
+    alt: "Guests and community members gathered outside Disha Construction And Consultancy storefront on opening day",
+    objectPosition: "object-[center_20%]",
+  },
+  {
+    id: "opening-chief-guest-arrival",
+    src: "/assets/aistudio/image_666cb1d4.png",
+    caption: "Grand Arrival of Our Chief Guest at the Disha Studio Opening, Purnia",
+    alt: "Arrival of Hon'ble Smt. Leshi Singh Ji at the Disha Construction And Consultancy grand opening",
+    objectPosition: "object-[center_22%]",
+  },
+  {
+    id: "opening-media-interaction",
+    src: "/assets/aistudio/WhatsApp_Image_2026-12-07_at_11.03.22_PM_a8bdb1a8.jpeg",
+    caption: "Founder Speaking with Media Representatives During the Inauguration Ceremony",
+    alt: "Er. Imtiyaz Ahmad addressing local news media during the Disha studio opening ceremony",
+    objectPosition: "object-[center_20%]",
+  },
+  {
+    id: "opening-leshi-singh-welcome",
+    src: "/assets/aistudio/image_8500322f.png",
+    caption:
+      "Welcoming Our Esteemed Chief Guest, Hon'ble Smt. Leshi Singh Ji, Minister of Building Construction Department, Government of Bihar, at the Grand Opening Ceremony of Disha Construction & Consultancy.",
+    alt: "Welcoming Hon'ble Smt. Leshi Singh Ji inside the newly inaugurated Disha Construction & Consultancy studio",
+    objectPosition: "object-[center_18%]",
+  },
+  {
+    id: "opening-friends-studio",
+    src: "/assets/aistudio/image_9cc1a8a7.png",
+    caption: "Celebrating the Launch Alongside Friends, Engineers & Guests Inside Our Studio",
+    alt: "Group photograph of colleagues and friends inside Disha Construction And Consultancy studio",
+    objectPosition: "object-[center_20%]",
+  },
+  {
+    id: "opening-with-father",
+    src: "/assets/aistudio/image_77225ad8.png",
+    caption: "With His Father at the Studio Desk — A Proud Milestone at the Disha Opening",
+    alt: "Er. Imtiyaz Ahmad with his father seated at the Disha Construction And Consultancy office desk",
+    objectPosition: "object-[center_22%]",
+  },
+  {
+    id: "opening-emblem-seating",
+    src: "/assets/aistudio/image_3adb75cf.png",
+    caption: "With Hon'ble Smt. Leshi Singh Ji Beneath the Disha Golden Skyline Emblem",
+    alt: "Seated with Chief Guest Hon'ble Smt. Leshi Singh Ji in front of the Disha studio emblem wall",
+    objectPosition: "object-[center_18%]",
+  },
+  {
     id: "opening-storefront",
     src: "/assets/aistudio/image_c3c861a3.png",
-    caption: "Inauguration Day — Disha Studio Exterior, Near Millan Press, Purnia",
+    caption: "Inauguration Day — Disha Studio Exterior, Purnia",
     alt: "Team and guests gathered outside the newly opened Disha Construction And Consultancy office in Purnia",
-    objectPosition: "object-[center_25%]",
+    objectPosition: "object-[center_22%]",
   },
   {
     id: "opening-welcome",
     src: "/assets/aistudio/image_8e0bfc9b.png",
-    caption: "Welcoming Our Chief Guest at the Office Opening",
+    caption: "Welcoming Our Chief Guest with a Bouquet at the Office Opening",
     alt: "Welcoming the chief guest with a bouquet during the Disha Construction And Consultancy inauguration",
-    objectPosition: "object-[center_20%]",
+    objectPosition: "object-[center_18%]",
   },
   {
     id: "opening-ribbon",
@@ -1155,8 +1292,65 @@ export const OPENING_GALLERY: OpeningPhotoItem[] = [
     src: "/assets/aistudio/image_8584afcc.png",
     caption: "Inside Our Consultancy Desk — Purnia Studio",
     alt: "Disha Construction And Consultancy team at the studio consultation desk",
-    objectPosition: "object-[center_22%]",
+    objectPosition: "object-[center_20%]",
   },
 ];
+
+export interface ConnectQrItem {
+  id: "google-maps" | "google-reviews" | "facebook" | "instagram";
+  index: string;
+  platform: string;
+  title: string;
+  description: string;
+  qrImage: string;
+  actionLabel: string;
+  href?: string;
+}
+
+export const CONNECT_QR_CHANNELS: ConnectQrItem[] = [
+  {
+    id: "google-maps",
+    index: "01",
+    platform: "Google Maps",
+    title: "Studio Location",
+    description:
+      "Scan to open directions straight to Disha Construction & Consultancy in Purnia, Bihar.",
+    qrImage: "/assets/aistudio/image_e37da716.png",
+    actionLabel: "Open Maps",
+    href: SITE_CONFIG.contact.googleMapsUrl,
+  },
+  {
+    id: "google-reviews",
+    index: "02",
+    platform: "Google Reviews",
+    title: "Rate & Review Us",
+    description:
+      "Scan to read client reviews or share your experience working with our architectural team.",
+    qrImage: "/assets/aistudio/image_4480495f.png",
+    actionLabel: "Enlarge QR",
+  },
+  {
+    id: "facebook",
+    index: "03",
+    platform: "Facebook",
+    title: "Official Facebook Page",
+    description:
+      "Scan to explore site progress updates, completed house plans, and studio news.",
+    qrImage: "/assets/aistudio/image_f4139213.png",
+    actionLabel: "Open Facebook",
+    href: SITE_CONFIG.contact.socials.facebook,
+  },
+  {
+    id: "instagram",
+    index: "04",
+    platform: "Instagram",
+    title: "Design Showcase Reels",
+    description:
+      "Scan to follow our latest 3D front elevations, luxury villas, and modern interiors.",
+    qrImage: "/assets/aistudio/image_db3f4ebb.png",
+    actionLabel: "Enlarge QR",
+  },
+];
+
 
 

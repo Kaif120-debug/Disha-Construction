@@ -7,23 +7,19 @@ import { SafeImage } from "./ArchitecturalVisuals";
 const ABOUT_HIGHLIGHTS = [
   {
     label: "Architectural Planning",
-    text: "Practical, light-filled floor plans tailored to plot orientation, circulation comfort, and daily family routines.",
+    text: "Architectural Planning focuses on creating well-designed, functional, and aesthetically pleasing spaces. We transform your vision into thoughtfully planned architectural layouts. Every design balances space utilization, comfort, and modern aesthetics. Creating smart, elegant, and timeless spaces tailored to your lifestyle.",
   },
   {
-    label: "Creative Design",
-    text: "Thoughtful 2D drawings and modern 3D exterior elevations shaped around clean proportion and timeless appeal.",
-  },
-  {
-    label: "Interior and Exterior Solutions",
-    text: "Cohesive indoor rooms, modular kitchens, false ceilings, and balanced facade palettes planned together.",
+    label: "Interior & Exterior Design Solutions",
+    text: "We create modern, elegant, and premium interiors tailored to your lifestyle. From luxury wardrobes and false ceilings to designer lighting and sophisticated colour combinations. Our designs focus on premium finishes, perfect lighting, and aesthetic detailing. Transforming every space into a stylish, comfortable, and luxurious environment.",
   },
   {
     label: "Client-Focused Approach",
-    text: "Clear communication and collaborative design iterations reflecting each client's specific vision and priorities.",
+    text: "We believe every project begins with understanding our clients' vision, needs, and expectations. We prioritize transparent communication, personalized solutions, and thoughtful planning. Every detail is carefully considered to ensure quality, functionality, and satisfaction. Your vision inspires our design, and your satisfaction defines our success.",
   },
   {
     label: "Complete Project Assistance",
-    text: "Structured guidance covering Vastu planning, estimation, building plan approval assistance, and construction.",
+    text: "We provide comprehensive support throughout every stage of your construction journey. From Vastu-compliant planning and detailed cost estimation to building plan approval assistance and construction guidance. Our approach ensures seamless coordination, professional expertise, and efficient project management. Delivering a smooth, reliable, and hassle-free experience from concept to completion.",
   },
 ];
 
@@ -82,7 +78,7 @@ export function AboutSection() {
 
             <div className="mt-10 grid sm:grid-cols-2 gap-x-8 gap-y-6 pt-8 border-t border-[#171717]/10">
               {ABOUT_HIGHLIGHTS.map((item) => (
-                <div key={item.label} className="last:sm:col-span-2">
+                <div key={item.label}>
                   <h3 className="font-serif text-lg font-medium text-[#171717] mb-1.5">
                     {item.label}
                   </h3>
@@ -163,26 +159,16 @@ export function AboutSection() {
             </p>
           </div>
 
-          {/* 5-Photo Tonal-Harmonized Editorial Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5">
-            {OPENING_GALLERY.map((photo, idx) => {
-              const isTopRow = idx < 2;
-              const colSpan =
-                idx === 0
-                  ? "lg:col-span-7 aspect-[4/3] lg:aspect-[16/10]"
-                  : idx === 1
-                    ? "lg:col-span-5 aspect-[4/3] lg:aspect-[16/10]"
-                    : "lg:col-span-4 aspect-[4/3] sm:aspect-square";
-
-              return (
-                <button
-                  key={photo.id}
-                  type="button"
-                  onClick={() => setLightboxIdx(idx)}
-                  className={`group relative overflow-hidden border border-[#171717]/15 bg-[#171717] text-left cursor-pointer ${
-                    isTopRow ? "md:col-span-1" : ""
-                  } ${colSpan}`}
-                >
+          {/* 12-Photo Tonal-Harmonized Editorial Opening Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {OPENING_GALLERY.map((photo, idx) => (
+              <button
+                key={photo.id}
+                type="button"
+                onClick={() => setLightboxIdx(idx)}
+                className="group flex flex-col justify-between overflow-hidden border border-[#171717]/15 bg-[#171717] text-left cursor-pointer transition-colors hover:border-[#C5A04D]"
+              >
+                <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#171717]">
                   {/* Warm lighting & contrast color grading harmonized with cream/black/gold theme */}
                   <img
                     src={photo.src}
@@ -191,26 +177,23 @@ export function AboutSection() {
                     loading="lazy"
                     className={`w-full h-full object-cover ${
                       photo.objectPosition || "object-center"
-                    } contrast-[1.07] brightness-[0.96] saturate-[0.86] sepia-[0.08] transition-all duration-700 group-hover:scale-[1.03] group-hover:contrast-[1.1] group-hover:saturate-[0.94]`}
+                    } contrast-[1.06] brightness-[0.96] saturate-[0.86] sepia-[0.06] transition-all duration-700 group-hover:scale-[1.03] group-hover:contrast-[1.09] group-hover:saturate-[0.94]`}
                   />
 
-                  {/* Subtle warm gold tint & measured contrast scrim for caption legibility */}
                   <div
-                    className="absolute inset-0 bg-gradient-to-t from-[#171717]/80 via-[#171717]/15 to-[#C5A04D]/10 pointer-events-none"
+                    className="absolute inset-0 bg-gradient-to-t from-[#171717]/35 via-transparent to-[#C5A04D]/8 pointer-events-none"
                     aria-hidden="true"
                   />
+                </div>
 
-                  <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex items-end justify-between gap-3">
-                    <p className="text-xs sm:text-[13px] font-medium text-[#F8F6F0] leading-snug">
-                      {photo.caption}
-                    </p>
-                    <span className="text-[11px] font-semibold tracking-wider uppercase text-[#C5A04D] shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
-                      View
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
+                <div className="p-4 flex items-start justify-between gap-3 bg-[#171717] border-t border-[#F8F6F0]/10 flex-1 w-full">
+                  <p className="text-xs text-[#E8E3D8]/90 leading-relaxed">{photo.caption}</p>
+                  <span className="text-[11px] font-semibold tracking-wider uppercase text-[#C5A04D] shrink-0 mt-0.5">
+                    View
+                  </span>
+                </div>
+              </button>
+            ))}
           </div>
         </motion.div>
       </div>
