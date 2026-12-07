@@ -38,22 +38,22 @@ export function Navbar() {
           : "bg-[#171717] border-b border-[#F8F6F0]/10 py-3.5 md:py-4"
       }`}
     >
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-8 flex items-center justify-between gap-3 lg:gap-8">
-        {/* Zone 1: Transparent Disha logo + responsive single-line brand name */}
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-8 flex items-center justify-between gap-2.5 lg:gap-8">
+        {/* Zone 1: Transparent Disha logo + crisp readable brand name */}
         <a
           href="#home"
-          className={`inline-flex items-center gap-2 sm:gap-3 min-w-0 flex-1 lg:flex-initial font-serif text-[15px] sm:text-lg lg:text-xl font-semibold tracking-tight transition-colors ${
+          className={`inline-flex items-center gap-2 sm:gap-3 min-w-0 flex-1 lg:flex-initial font-serif text-[13px] sm:text-lg lg:text-xl font-semibold leading-[1.15] tracking-tight transition-colors ${
             scrolled || mobileOpen ? "text-[#171717]" : "text-[#F8F6F0]"
           }`}
         >
           <img
             src="/assets/disha-logo.png"
             alt="Disha Construction And Consultancy logo"
-            className={`h-7 sm:h-9 lg:h-10 w-auto object-contain shrink-0 transition-all ${
+            className={`h-8 sm:h-9 lg:h-10 w-auto object-contain shrink-0 transition-all ${
               scrolled || mobileOpen ? "" : "drop-shadow-[0_1px_6px_rgba(248,246,240,0.45)]"
             }`}
           />
-          <span className="truncate">{SITE_CONFIG.shortBrandName}</span>
+          <span className="sm:whitespace-nowrap">{SITE_CONFIG.shortBrandName}</span>
         </a>
 
         {/* Zone 2: Single-line navigation links */}
