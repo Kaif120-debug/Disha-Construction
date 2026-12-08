@@ -103,9 +103,11 @@ export const SITE_CONFIG = {
   businessCategories:
     "Architectural Design | Construction | Building Planning | Interior & Exterior Design | Vastu Consultancy",
   serviceIndicator: "PLAN | DESIGN | APPROVAL | CONSTRUCTION",
-  heroHeadline: "Turning Your Vision\nInto Reality.",
+  heroHeadlineWhite: "Build Your Dream Home in",
+  heroHeadlineGold: "Bihar, Jharkhand, Siliguri",
+  heroHeadline: "Build Your Dream Home in\nBihar, Jharkhand, Siliguri",
   heroSubheading:
-    "From architectural planning and building design to construction and beautiful interiors, we provide complete solutions to bring your dream spaces to life.",
+    "Custom home construction from ₹20 Lakhs to ₹5 Crore. Full approvals, transparent pricing, on-time delivery.",
   heroImage: "/assets/aistudio/image_a7d5b221.png",
   aboutImage: "/src/assets/images/about_architectural_studio_1796580623181.jpg",
   aboutHeading: "Thoughtful Designs. Strong Foundations. Beautiful Spaces.",
