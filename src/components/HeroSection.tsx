@@ -7,54 +7,61 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative bg-[#171717] pt-16 md:pt-[72px] md:min-h-[680px] lg:min-h-[750px] flex flex-col justify-end pb-7 sm:pb-9 lg:pb-11 overflow-hidden border-b border-[#F8F6F0]/10"
+      className="relative bg-[#141414] min-h-[100svh] pt-16 md:pt-[72px] flex flex-col justify-end pb-20 sm:pb-14 lg:pb-16 overflow-hidden border-b border-[#F8F6F0]/10"
     >
-      {/* Mobile Background Studio Photograph: full unobstructed view below header with smooth dark fade */}
-      <div className="md:hidden relative w-full aspect-[1919/820] overflow-hidden">
-        <SafeImage
-          src={SITE_CONFIG.heroImage}
-          alt="Disha Construction And Consultancy studio interior showcasing the golden skyline emblem"
-          className="w-full h-full object-cover object-center brightness-[0.95] contrast-[1.03] saturate-[0.92]"
-          fallbackTitle={SITE_CONFIG.brandName}
-        />
-        <div
-          className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#171717] via-[#171717]/60 to-transparent"
-          aria-hidden="true"
-        />
-      </div>
-
-      {/* Desktop Background Studio Photograph: unobstructed upper wall, gentle dark lower scrim for text legibility */}
+      {/* Full-Viewport Extended Background Photo Layer */}
       <motion.div
         initial={{ scale: 1.02, opacity: 0.94 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-        className="hidden md:block absolute md:top-[72px] inset-x-0 bottom-0 overflow-hidden"
+        className="absolute top-14 md:top-[68px] inset-x-0 bottom-0 overflow-hidden"
       >
+        {/* Mobile ambient lower extension matching sofa/wall warmth across full viewport */}
         <SafeImage
           src={SITE_CONFIG.heroImage}
-          alt="Disha Construction And Consultancy studio interior showcasing the golden skyline emblem"
-          className="w-full h-full object-cover object-center brightness-[0.93] contrast-[1.03] saturate-[0.92]"
+          alt=""
+          className="md:hidden absolute inset-0 w-full h-full object-cover object-bottom brightness-[0.38] contrast-[1.08] blur-[2px] scale-105"
           fallbackTitle={SITE_CONFIG.brandName}
         />
 
+        {/* Crisp studio emblem centerpiece (upper unobstructed wall on mobile, full canvas on desktop) */}
+        <div className="relative w-full h-[54%] sm:h-[58%] md:h-full">
+          <SafeImage
+            src={SITE_CONFIG.heroImage}
+            alt="Disha Construction And Consultancy studio interior showcasing the golden skyline emblem"
+            className="w-full h-full object-cover object-[51%_top] md:object-center brightness-[0.76] contrast-[1.06] saturate-[0.88]"
+            fallbackTitle={SITE_CONFIG.brandName}
+          />
+          <div
+            className="absolute inset-0 bg-[#141414]/18 pointer-events-none"
+            aria-hidden="true"
+          />
+          {/* Smooth bottom feather merging studio sofa seamlessly into full-height dark canvas */}
+          <div
+            className="md:hidden absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#141414] via-[#141414]/65 to-transparent"
+            aria-hidden="true"
+          />
+        </div>
+
+        {/* Contrast scrim behind lower overlaid text block while leaving upper skyline wall open */}
         <div
-          className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-[#171717]/95 via-[#171717]/72 to-transparent"
+          className="absolute inset-x-0 bottom-0 h-[66%] sm:h-[60%] bg-gradient-to-t from-[#141414]/95 via-[#141414]/78 to-transparent"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-y-0 left-0 w-[56%] bg-gradient-to-r from-[#171717]/65 via-[#171717]/25 to-transparent"
+          className="hidden md:block absolute inset-y-0 left-0 w-[56%] bg-gradient-to-r from-[#141414]/60 via-[#141414]/22 to-transparent"
           aria-hidden="true"
         />
       </motion.div>
 
-      {/* Foreground Copy & Shortened Buttons */}
-      <div className="relative z-10 max-w-[1320px] w-full mx-auto px-5 sm:px-8 pt-3.5 md:pt-0 flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div className="max-w-md">
+      {/* Lowered Foreground Copy & Buttons overlaid directly on the photo */}
+      <div className="relative z-10 max-w-[1320px] w-full mx-auto px-5 sm:px-8 pt-44 sm:pt-56 md:pt-0 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="max-w-lg">
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="text-[9px] sm:text-[10px] font-semibold tracking-[0.16em] text-[#E5B84B] uppercase mb-1.5"
+            className="text-[10px] sm:text-[11px] font-medium tracking-[0.18em] text-[#E5B84B] uppercase mb-2.5"
           >
             {SITE_CONFIG.serviceIndicator}
           </motion.p>
@@ -63,7 +70,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-            className="font-serif font-medium leading-[1.15] tracking-tight text-balance text-[1.2rem] sm:text-[1.5rem] lg:text-[1.85rem] drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
+            className="font-serif font-medium leading-[1.15] tracking-tight text-balance text-[1.45rem] sm:text-[1.95rem] lg:text-[2.35rem] drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]"
           >
             <span className="block text-[#F8F6F0]">{SITE_CONFIG.heroHeadlineWhite}</span>
             <span className="block text-[#E5B84B] mt-0.5">{SITE_CONFIG.heroHeadlineGold}</span>
@@ -73,7 +80,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-2 text-[11px] sm:text-xs text-[#F8F6F0]/85 leading-relaxed max-w-sm"
+            className="mt-3 text-xs sm:text-sm text-[#F8F6F0]/90 leading-relaxed max-w-md drop-shadow-[0_1px_6px_rgba(0,0,0,0.55)]"
           >
             {SITE_CONFIG.heroSubheading}
           </motion.p>
@@ -82,19 +89,19 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-3.5 sm:mt-4 flex flex-wrap items-center gap-2"
+            className="mt-5 flex flex-col sm:flex-row items-start sm:items-center gap-2.5 sm:gap-3"
           >
             <a
               href="#contact"
-              className="inline-flex items-center justify-center gap-1.5 bg-[#E5B84B] hover:bg-[#C5A04D] text-[#171717] font-semibold text-[10px] sm:text-[11px] tracking-[0.1em] uppercase px-3.5 sm:px-4 py-2 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 bg-[#E5B84B] hover:bg-[#C5A04D] text-[#171717] font-semibold text-[11px] tracking-[0.12em] uppercase w-[196px] sm:w-auto px-6 py-3 rounded-[3px] transition-colors whitespace-nowrap shrink-0"
             >
               Get Free Quote
-              <ArrowRight className="w-3 h-3" />
+              <ArrowRight className="w-3.5 h-3.5" />
             </a>
 
             <a
               href="#projects"
-              className="inline-flex items-center justify-center gap-1.5 border border-[#F8F6F0]/50 bg-[#171717]/65 hover:border-[#E5B84B] text-[#F8F6F0] font-semibold text-[10px] sm:text-[11px] tracking-[0.1em] uppercase px-3.5 sm:px-4 py-2 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 border border-[#F8F6F0]/45 bg-[#141414]/55 hover:border-[#E5B84B] text-[#F8F6F0] font-semibold text-[11px] tracking-[0.12em] uppercase w-[196px] sm:w-auto px-6 py-3 rounded-[3px] transition-colors whitespace-nowrap shrink-0"
             >
               View Our Projects
             </a>

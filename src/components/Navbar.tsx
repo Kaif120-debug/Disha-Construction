@@ -35,25 +35,25 @@ export function Navbar() {
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled || mobileOpen
           ? "bg-[#F8F6F0]/95 backdrop-blur-md border-b border-[#171717]/10 py-3"
-          : "bg-[#171717] border-b border-[#F8F6F0]/10 py-3.5 md:py-4"
+          : "bg-[#141414]/95 backdrop-blur-sm border-b border-[#E5B84B]/20 py-3 md:py-3.5"
       }`}
     >
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-8 flex items-center justify-between gap-2.5 lg:gap-8">
-        {/* Zone 1: Transparent Disha logo + crisp readable brand name */}
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-8 flex items-center justify-between gap-3 lg:gap-8">
+        {/* Zone 1: Transparent Disha logo + crisp brand name */}
         <a
           href="#home"
-          className={`inline-flex items-center gap-2 sm:gap-3 min-w-0 flex-1 lg:flex-initial font-serif text-[13px] sm:text-lg lg:text-xl font-semibold leading-[1.15] tracking-tight transition-colors ${
-            scrolled || mobileOpen ? "text-[#171717]" : "text-[#F8F6F0]"
+          className={`inline-flex items-center gap-2 sm:gap-3 min-w-0 flex-1 lg:flex-initial font-serif text-[13.5px] sm:text-lg lg:text-xl font-semibold leading-tight tracking-tight transition-colors ${
+            scrolled || mobileOpen ? "text-[#171717]" : "text-[#E5B84B]"
           }`}
         >
           <img
             src="/assets/disha-logo.png"
             alt="Disha Construction And Consultancy logo"
             className={`h-8 sm:h-9 lg:h-10 w-auto object-contain shrink-0 transition-all ${
-              scrolled || mobileOpen ? "" : "drop-shadow-[0_1px_6px_rgba(248,246,240,0.45)]"
+              scrolled || mobileOpen ? "" : "drop-shadow-[0_1px_6px_rgba(248,246,240,0.4)]"
             }`}
           />
-          <span className="sm:whitespace-nowrap">{SITE_CONFIG.shortBrandName}</span>
+          <span className="truncate sm:whitespace-nowrap">{SITE_CONFIG.shortBrandName}</span>
         </a>
 
         {/* Zone 2: Single-line navigation links */}
@@ -97,40 +97,25 @@ export function Navbar() {
             className={`px-5 py-2.5 text-[13px] font-medium tracking-wide whitespace-nowrap shrink-0 transition-colors ${
               scrolled
                 ? "bg-[#171717] text-[#F8F6F0] hover:bg-[#282828]"
-                : "bg-[#C5A04D] text-[#171717] hover:bg-[#b5903f]"
+                : "bg-[#E5B84B] text-[#171717] hover:bg-[#C5A04D]"
             }`}
           >
             Get a Quote
           </a>
         </div>
 
-        {/* Mobile Controls (Compact, guaranteed never to overflow 320px+ screens) */}
-        <div className="flex lg:hidden items-center gap-2 shrink-0">
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="WhatsApp Enquiry"
-            className={`inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 border transition-colors ${
-              scrolled || mobileOpen
-                ? "border-[#171717]/20 text-[#171717]"
-                : "border-[#F8F6F0]/35 text-[#F8F6F0]"
-            }`}
-          >
-            <MessageCircle className="w-4 h-4" />
-          </a>
+        {/* Mobile Menu Trigger (Clean single hamburger matching inspiration) */}
+        <div className="flex lg:hidden items-center shrink-0">
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className={`inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 border transition-colors ${
-              scrolled || mobileOpen
-                ? "border-[#171717]/20 text-[#171717]"
-                : "border-[#F8F6F0]/35 text-[#F8F6F0]"
+            className={`inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 transition-colors ${
+              scrolled || mobileOpen ? "text-[#171717]" : "text-[#F8F6F0]"
             }`}
           >
-            {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
