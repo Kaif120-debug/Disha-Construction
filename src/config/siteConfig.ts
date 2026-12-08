@@ -114,12 +114,14 @@ export const SITE_CONFIG = {
   contact: {
     phoneDisplay: "+91 70045 22371",
     phoneHref: "tel:+917004522371",
-    email: "enquiries@dishaconstruction.example",
-    officeAddress: "Near Millan Press, Purnia, Bihar, India",
+    email: "dishaconstruction.contact@gmail.com",
+    officeAddress:
+      "Shiv Mandir Road, In front of Purnia Furnishing House, Beside Milan Press, Purnia, Bihar 854301",
     businessHours: "Monday – Saturday · 9:30 AM to 6:30 PM",
-    mapEmbedLabel: "Near Millan Press, Purnia, Bihar, India",
+    mapEmbedLabel:
+      "Shiv Mandir Road, In front of Purnia Furnishing House, Beside Milan Press, Purnia, Bihar 854301",
     googleMapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Near+Millan+Press,+Purnia,+Bihar,+India",
+      "https://www.google.com/maps/search/?api=1&query=Shiv+Mandir+Road,+In+front+of+Purnia+Furnishing+House,+Beside+Milan+Press,+Purnia,+Bihar+854301",
     socials: {
       facebook: "https://www.facebook.com/share/1Hv7jG2pbE/",
       instagram: "", // Pending confirmation of exact Instagram handle

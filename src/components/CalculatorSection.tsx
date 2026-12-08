@@ -46,11 +46,6 @@ const ESTIMATOR_SERVICES: ServiceEstimatorConfig[] = [
     rateDisplay: "Contact for Pricing (or enter custom ₹ / sq.ft.)",
   },
   {
-    label: "Construction And Consultancy",
-    mode: "custom",
-    rateDisplay: "Contact for Pricing (or enter custom ₹ / sq.ft.)",
-  },
-  {
     label: "Vastu Consultancy",
     mode: "custom",
     rateDisplay: "Contact for Pricing",

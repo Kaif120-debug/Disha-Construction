@@ -406,7 +406,7 @@ export function ContactSection() {
                 </a>
                 <a
                   href={buildWhatsAppUrl(
-                    `Hello ${SITE_CONFIG.brandName}, I am planning to visit your office at Near Millan Press, Purnia, Bihar.`
+                    `Hello ${SITE_CONFIG.brandName}, I am planning to visit your office at ${SITE_CONFIG.contact.officeAddress}.`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
