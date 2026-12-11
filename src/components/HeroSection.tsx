@@ -10,16 +10,12 @@ export function HeroSection() {
       className="relative bg-[#141414] min-h-[100svh] pt-16 md:pt-[72px] flex flex-col justify-end pb-20 sm:pb-14 lg:pb-16 overflow-hidden border-b border-[#F8F6F0]/10"
     >
       {/* Full-Viewport Extended Background Photo Layer */}
-      <motion.div
-        initial={{ scale: 1.02, opacity: 0.94 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute top-14 md:top-[68px] inset-x-0 bottom-0 overflow-hidden"
-      >
+      <div className="absolute top-14 md:top-[68px] inset-x-0 bottom-0 overflow-hidden">
         {/* Mobile ambient lower extension matching sofa/wall warmth across full viewport */}
         <SafeImage
           src={SITE_CONFIG.heroImage}
           alt=""
+          priority
           className="md:hidden absolute inset-0 w-full h-full object-cover object-bottom brightness-[0.38] contrast-[1.08] blur-[2px] scale-105"
           fallbackTitle={SITE_CONFIG.brandName}
         />
@@ -29,6 +25,7 @@ export function HeroSection() {
           <SafeImage
             src={SITE_CONFIG.heroImage}
             alt="Disha Construction And Consultancy studio interior showcasing the golden skyline emblem"
+            priority
             className="w-full h-full object-cover object-[51%_top] md:object-center brightness-[0.76] contrast-[1.06] saturate-[0.88]"
             fallbackTitle={SITE_CONFIG.brandName}
           />
@@ -52,7 +49,7 @@ export function HeroSection() {
           className="hidden md:block absolute inset-y-0 left-0 w-[56%] bg-gradient-to-r from-[#141414]/60 via-[#141414]/22 to-transparent"
           aria-hidden="true"
         />
-      </motion.div>
+      </div>
 
       {/* Lowered Foreground Copy & Buttons overlaid directly on the photo */}
       <div className="relative z-10 max-w-[1320px] w-full mx-auto px-5 sm:px-8 pt-44 sm:pt-56 md:pt-0 flex flex-col md:flex-row md:items-end justify-between gap-6">

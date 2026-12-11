@@ -108,7 +108,7 @@ export const SITE_CONFIG = {
   heroHeadline: "Build Your Dream Home in\nBihar, Jharkhand, Siliguri",
   heroSubheading:
     "Custom home construction from ₹20 Lakhs to ₹5 Crore. Full approvals, transparent pricing, on-time delivery.",
-  heroImage: "/assets/aistudio/image_a7d5b221.png",
+  heroImage: "/assets/hero-studio.webp",
   aboutImage: "/src/assets/images/about_architectural_studio_1796580623181.jpg",
   aboutHeading: "Thoughtful Designs. Strong Foundations. Beautiful Spaces.",
   aboutDescription:
