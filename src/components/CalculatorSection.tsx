@@ -114,113 +114,110 @@ export function CalculatorSection() {
   ]);
 
   return (
-    <section id="calculator" className="py-16 sm:py-24 lg:py-32 bg-[#F8F6F0] border-b border-[#171717]/10">
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <div className="max-w-2xl mb-12">
-          <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#C5A04D] mb-3">
-            Interactive Cost Estimator
-          </p>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.15] text-[#171717] text-balance">
-            Estimate Your Design &amp; Project Budget.
-          </h2>
-          <p className="mt-4 text-sm sm:text-base text-[#282828]/85 leading-relaxed">
-            Select your service—such as Residential Plan Designing (₹6–12/sq.ft.), Commercial Plan
-            (₹10–12/sq.ft.), or 3D Design (₹10k–20k)—enter your area, and send your brief directly
-            via WhatsApp.
+    <section id="calculator" className="py-8 sm:py-10 lg:py-12 bg-[#F8F6F0] border-b border-[#171717]/10">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-2 mb-5">
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#C5A04D] mb-1">
+              Interactive Cost Estimator
+            </p>
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-[2.1rem] leading-[1.15] text-[#171717] text-balance">
+              Estimate Your Design &amp; Project Budget.
+            </h2>
+          </div>
+          <p className="text-xs text-[#282828]/85 max-w-md leading-relaxed">
+            Enter your area and service details below to view your horizontal estimate and send on
+            WhatsApp.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-8 items-stretch">
-          {/* Left Estimator Inputs */}
-          <div className="lg:col-span-7 bg-[#F8F6F0] border border-[#171717]/15 p-5 sm:p-10 space-y-6">
-            <div className="grid sm:grid-cols-2 gap-6">
-              <div>
-                <label
-                  htmlFor="calc-plot-area"
-                  className="block text-xs font-semibold uppercase tracking-wider text-[#171717]/75 mb-2"
-                >
-                  Plot Area (sq.ft.)
-                </label>
-                <input
-                  id="calc-plot-area"
-                  type="number"
-                  min="0"
-                  value={plotArea}
-                  onChange={(e) => setPlotArea(e.target.value)}
-                  placeholder="e.g. 1500"
-                  className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-4 py-3 text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D] tabular-nums"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="calc-builtup-area"
-                  className="block text-xs font-semibold uppercase tracking-wider text-[#171717]/75 mb-2"
-                >
-                  Required Built-up Area (sq.ft.)
-                </label>
-                <input
-                  id="calc-builtup-area"
-                  type="number"
-                  min="0"
-                  value={builtUpArea}
-                  onChange={(e) => setBuiltUpArea(e.target.value)}
-                  placeholder="e.g. 1800"
-                  className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-4 py-3 text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D] tabular-nums"
-                />
-              </div>
+        {/* Compact Horizontal Input Strip */}
+        <div className="bg-[#F8F6F0] border border-[#171717]/15 p-4 sm:p-5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div>
+              <label
+                htmlFor="calc-plot-area"
+                className="block text-[10px] font-semibold uppercase tracking-wider text-[#171717]/75 mb-1"
+              >
+                Plot Area (sq.ft.)
+              </label>
+              <input
+                id="calc-plot-area"
+                type="number"
+                min="0"
+                value={plotArea}
+                onChange={(e) => setPlotArea(e.target.value)}
+                placeholder="1500"
+                className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-3 py-2 text-xs sm:text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D] tabular-nums"
+              />
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-6">
-              <div>
-                <label
-                  htmlFor="calc-floors"
-                  className="block text-xs font-semibold uppercase tracking-wider text-[#171717]/75 mb-2"
-                >
-                  Number of Floors
-                </label>
-                <select
-                  id="calc-floors"
-                  value={floors}
-                  onChange={(e) => setFloors(e.target.value)}
-                  className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-4 py-3 text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D]"
-                >
-                  {FLOOR_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
-              </div>
+            <div>
+              <label
+                htmlFor="calc-builtup-area"
+                className="block text-[10px] font-semibold uppercase tracking-wider text-[#171717]/75 mb-1"
+              >
+                Built-up Area (sq.ft.)
+              </label>
+              <input
+                id="calc-builtup-area"
+                type="number"
+                min="0"
+                value={builtUpArea}
+                onChange={(e) => setBuiltUpArea(e.target.value)}
+                placeholder="1800"
+                className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-3 py-2 text-xs sm:text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D] tabular-nums"
+              />
+            </div>
 
-              <div>
-                <label
-                  htmlFor="calc-service"
-                  className="block text-xs font-semibold uppercase tracking-wider text-[#171717]/75 mb-2"
-                >
-                  Service Required
-                </label>
-                <select
-                  id="calc-service"
-                  value={serviceRequired}
-                  onChange={(e) => setServiceRequired(e.target.value)}
-                  className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-4 py-3 text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D]"
-                >
-                  {ESTIMATOR_SERVICES.map((svc) => (
-                    <option key={svc.label} value={svc.label}>
-                      {svc.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
+            <div>
+              <label
+                htmlFor="calc-floors"
+                className="block text-[10px] font-semibold uppercase tracking-wider text-[#171717]/75 mb-1"
+              >
+                Floors
+              </label>
+              <select
+                id="calc-floors"
+                value={floors}
+                onChange={(e) => setFloors(e.target.value)}
+                className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-2.5 py-2 text-xs sm:text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D]"
+              >
+                {FLOOR_OPTIONS.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label
+                htmlFor="calc-service"
+                className="block text-[10px] font-semibold uppercase tracking-wider text-[#171717]/75 mb-1"
+              >
+                Service Required
+              </label>
+              <select
+                id="calc-service"
+                value={serviceRequired}
+                onChange={(e) => setServiceRequired(e.target.value)}
+                className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-2.5 py-2 text-xs sm:text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D]"
+              >
+                {ESTIMATOR_SERVICES.map((svc) => (
+                  <option key={svc.label} value={svc.label}>
+                    {svc.label}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div>
               <label
                 htmlFor="calc-location"
-                className="block text-xs font-semibold uppercase tracking-wider text-[#171717]/75 mb-2"
+                className="block text-[10px] font-semibold uppercase tracking-wider text-[#171717]/75 mb-1"
               >
-                Project Location
+                Location
               </label>
               <input
                 id="calc-location"
@@ -228,16 +225,16 @@ export function CalculatorSection() {
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder="City / Locality"
-                className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-4 py-3 text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D]"
+                className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-3 py-2 text-xs sm:text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D]"
               />
             </div>
 
             <div>
               <label
                 htmlFor="calc-rate"
-                className="block text-xs font-semibold uppercase tracking-wider text-[#171717]/75 mb-2"
+                className="block text-[10px] font-semibold uppercase tracking-wider text-[#171717]/75 mb-1"
               >
-                Custom Rate Override per sq.ft. (₹ — Optional)
+                Custom Rate (₹/sq.ft.)
               </label>
               <input
                 id="calc-rate"
@@ -245,86 +242,80 @@ export function CalculatorSection() {
                 min="0"
                 value={customRate}
                 onChange={(e) => setCustomRate(e.target.value)}
-                placeholder={`Standard rate: ${activeService.rateDisplay}`}
-                className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-4 py-3 text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D] tabular-nums"
+                placeholder="Optional"
+                className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-3 py-2 text-xs sm:text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D] tabular-nums"
               />
-              <p className="text-xs text-[#282828]/75 mt-1.5">
-                Leave empty to calculate using our published range ({activeService.rateDisplay}) or
-                request a tailored quote on WhatsApp.
-              </p>
             </div>
           </div>
+        </div>
 
-          {/* Right Live Output */}
-          <div className="lg:col-span-5 bg-[#171717] text-[#F8F6F0] p-5 sm:p-10 flex flex-col justify-between">
+        {/* Horizontal Indicative Project Estimate Strip */}
+        <div className="bg-[#171717] text-[#F8F6F0] p-4 sm:p-5 mt-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-[#F8F6F0]/15">
             <div>
-              <div className="flex items-center gap-2 text-[#C5A04D] text-xs font-semibold uppercase tracking-[0.16em] mb-4">
-                <Calculator className="w-4 h-4 shrink-0" />
+              <div className="flex items-center gap-1.5 text-[#C5A04D] text-[11px] font-semibold uppercase tracking-[0.16em]">
+                <Calculator className="w-3.5 h-3.5 shrink-0" />
                 <span>Indicative Project Estimate</span>
               </div>
-
-              <h3 className="font-serif text-2xl sm:text-3xl text-[#F8F6F0] mb-6 sm:mb-8">
-                Requirement Summary
-              </h3>
-
-              <dl className="divide-y divide-[#F8F6F0]/15 text-sm">
-                <div className="py-3.5 sm:py-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <dt className="text-[#E8E3D8]/75">Service Required</dt>
-                  <dd className="font-semibold text-[#F8F6F0] sm:text-right">{serviceRequired}</dd>
-                </div>
-                <div className="py-3.5 sm:py-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <dt className="text-[#E8E3D8]/75">Plot / Built-up Area</dt>
-                  <dd className="font-semibold text-[#F8F6F0] tabular-nums sm:text-right">
-                    {plotArea ? `${plotArea} sq.ft.` : "—"} /{" "}
-                    {numericBuiltUp > 0 ? `${numericBuiltUp.toLocaleString("en-IN")} sq.ft.` : "—"}
-                  </dd>
-                </div>
-                <div className="py-3.5 sm:py-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <dt className="text-[#E8E3D8]/75">Floors &amp; Location</dt>
-                  <dd className="font-medium text-[#F8F6F0] sm:text-right">
-                    {floors}
-                    {location.trim() ? ` · ${location.trim()}` : ""}
-                  </dd>
-                </div>
-                <div className="py-3.5 sm:py-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <dt className="text-[#E8E3D8]/75">Applicable Rate</dt>
-                  <dd className="font-semibold text-[#F8F6F0] tabular-nums sm:text-right">
-                    {numericCustomRate > 0
-                      ? `₹${numericCustomRate.toLocaleString("en-IN")} / sq.ft.`
-                      : activeService.rateDisplay}
-                  </dd>
-                </div>
-              </dl>
-
-              <div className="mt-6 pt-6 border-t border-[#F8F6F0]/20">
-                <p className="text-xs uppercase tracking-[0.14em] text-[#C5A04D]">
-                  Indicative Estimate
-                </p>
-                <div className="font-serif text-2xl sm:text-3xl text-[#F8F6F0] mt-2 tabular-nums">
-                  {estimateDisplay}
-                </div>
+              <div className="font-serif text-xl sm:text-2xl text-[#F8F6F0] mt-0.5 tabular-nums">
+                {estimateDisplay}
               </div>
             </div>
 
-            <div className="mt-8 space-y-5">
-              <div className="flex items-start gap-2.5 text-xs text-[#E8E3D8]/80 bg-[#F8F6F0]/5 border border-[#F8F6F0]/10 p-4 leading-relaxed">
-                <Info className="w-4 h-4 text-[#C5A04D] shrink-0 mt-0.5" />
-                <span>
-                  This indicative estimate requires site measurements and scope confirmation from{" "}
-                  {SITE_CONFIG.brandName}.
-                </span>
-              </div>
+            <a
+              href={buildWhatsAppUrl(whatsappMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 bg-[#C5A04D] hover:bg-[#b5903f] text-[#171717] font-semibold text-xs py-2.5 px-5 transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
+            >
+              <MessageCircle className="w-3.5 h-3.5" />
+              Send Requirements on WhatsApp
+            </a>
+          </div>
 
-              <a
-                href={buildWhatsAppUrl(whatsappMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#C5A04D] hover:bg-[#b5903f] text-[#171717] font-semibold text-sm py-4 px-6 transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" />
-                Send Requirements on WhatsApp
-              </a>
+          <dl className="flex lg:grid lg:grid-cols-4 gap-4 overflow-x-auto lg:overflow-visible py-3 text-xs thin-scrollbar">
+            <div className="min-w-[165px] lg:min-w-0 shrink-0 pr-3 border-r border-[#F8F6F0]/12">
+              <dt className="text-[#E8E3D8]/65 uppercase tracking-wider text-[10px]">
+                Service Required
+              </dt>
+              <dd className="font-semibold text-[#F8F6F0] mt-1">{serviceRequired}</dd>
             </div>
+            <div className="min-w-[160px] lg:min-w-0 shrink-0 pr-3 border-r border-[#F8F6F0]/12">
+              <dt className="text-[#E8E3D8]/65 uppercase tracking-wider text-[10px]">
+                Plot / Built-up Area
+              </dt>
+              <dd className="font-semibold text-[#F8F6F0] tabular-nums mt-1">
+                {plotArea ? `${plotArea} sq.ft.` : "—"} /{" "}
+                {numericBuiltUp > 0 ? `${numericBuiltUp.toLocaleString("en-IN")} sq.ft.` : "—"}
+              </dd>
+            </div>
+            <div className="min-w-[155px] lg:min-w-0 shrink-0 pr-3 border-r border-[#F8F6F0]/12">
+              <dt className="text-[#E8E3D8]/65 uppercase tracking-wider text-[10px]">
+                Floors &amp; Location
+              </dt>
+              <dd className="font-medium text-[#F8F6F0] mt-1">
+                {floors}
+                {location.trim() ? ` · ${location.trim()}` : ""}
+              </dd>
+            </div>
+            <div className="min-w-[165px] lg:min-w-0 shrink-0">
+              <dt className="text-[#E8E3D8]/65 uppercase tracking-wider text-[10px]">
+                Applicable Rate
+              </dt>
+              <dd className="font-semibold text-[#F8F6F0] tabular-nums mt-1">
+                {numericCustomRate > 0
+                  ? `₹${numericCustomRate.toLocaleString("en-IN")} / sq.ft.`
+                  : activeService.rateDisplay}
+              </dd>
+            </div>
+          </dl>
+
+          <div className="pt-2.5 border-t border-[#F8F6F0]/10 flex items-center gap-2 text-[11px] text-[#E8E3D8]/70">
+            <Info className="w-3.5 h-3.5 text-[#C5A04D] shrink-0" />
+            <span>
+              Indicative estimate requires site measurements and scope confirmation from{" "}
+              {SITE_CONFIG.brandName}.
+            </span>
           </div>
         </div>
       </div>

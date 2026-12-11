@@ -27,11 +27,11 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-[#171717] text-[#F8F6F0] pt-14 sm:pt-20 pb-20 sm:pb-10 border-t border-[#F8F6F0]/10">
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 sm:pb-16 border-b border-[#F8F6F0]/15">
+    <footer className="bg-[#171717] text-[#F8F6F0] pt-10 sm:pt-12 pb-16 sm:pb-8 border-t border-[#F8F6F0]/10">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-8">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-8 pb-8 sm:pb-10 border-b border-[#F8F6F0]/15">
           {/* Brand Column */}
-          <div className="lg:col-span-4 space-y-5">
+          <div className="col-span-2 lg:col-span-4 space-y-3.5">
             <a href="#home" className="inline-flex items-center gap-3">
               <img
                 src="/assets/disha-logo.png"

@@ -9,131 +9,67 @@ export function ServicesSection() {
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
 
   return (
-    <section id="services" className="py-16 sm:py-24 lg:py-32 bg-[#E8E3D8]/50 border-b border-[#171717]/10">
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+    <section id="services" className="py-8 sm:py-10 lg:py-12 bg-[#E8E3D8]/50 border-b border-[#171717]/10">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-2 mb-5 sm:mb-6">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#C5A04D] mb-3">
+            <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#C5A04D] mb-1">
               Our Services
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.15] text-[#171717] text-balance">
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-[2.1rem] leading-[1.15] text-[#171717] text-balance">
               Architectural Planning, Design &amp; Construction Services.
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-[#282828]/85 max-w-md leading-relaxed">
-            Eight specialized services—House Plan, Interior, Exterior, Premium Villas, Architecture,
-            Vastu Consultant, Turnkey Project, and Map Approval—led by Er. Imtiyaz Ahmad, M.Tech
-            (Structural Engineer).
+          <p className="text-xs text-[#282828]/85 max-w-md leading-relaxed">
+            Led by Er. Imtiyaz Ahmad, M.Tech (Structural Engineer) · Click any box for full scope
+            <span className="lg:hidden"> · Swipe horizontally</span>.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {SERVICES_DATA.map((service, idx) => {
-            const serviceWhatsAppUrl = buildWhatsAppUrl(
-              `Hello ${SITE_CONFIG.brandName}, I visited your website and would like to enquire about your ${service.title} service.`
-            );
-
-            return (
-              <motion.article
-                key={service.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{
-                  duration: 0.6,
-                  delay: (idx % 3) * 0.08,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="group bg-[#F8F6F0] border border-[#171717]/10 flex flex-col justify-between transition-colors hover:border-[#C5A04D]/70"
-              >
-                <div>
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#E8E3D8]">
-                    {service.image ? (
-                      <SafeImage
-                        src={service.image}
-                        alt={service.title}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                        fallbackTitle={service.title}
-                      />
-                    ) : (
-                      <ArchitecturalDiagram
-                        type={service.diagramType || "architectural"}
-                        label={`${service.index}. ${service.title}`}
-                        className="w-full h-full"
-                      />
-                    )}
-                  </div>
-
-                  <div className="p-5 pb-4">
-                    <div className="flex items-baseline justify-between gap-2 mb-2">
-                      <span className="text-xs font-semibold tracking-widest text-[#C5A04D] tabular-nums">
-                        SERVICE {service.index}
-                      </span>
-                      <span className="text-[11px] text-[#282828]/65">Disha Consultancy</span>
-                    </div>
-
-                    <h3 className="font-serif text-xl text-[#171717] mb-2">{service.title}</h3>
-                    <p className="text-[13px] text-[#282828]/85 leading-relaxed mb-3 line-clamp-4">
-                      {service.description}
-                    </p>
-
-                    {service.philosophyText && (
-                      <p className="text-xs italic text-[#171717] bg-[#E8E3D8]/65 border-l-2 border-[#C5A04D] px-3 py-2 mb-4 leading-snug">
-                        “{service.philosophyText}”
-                      </p>
-                    )}
-
-                    <div className="pt-3.5 border-t border-[#171717]/10">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#171717]/60 mb-2">
-                        Service Scope
-                      </p>
-                      <ul className="grid grid-cols-1 gap-1.5 text-[13px] text-[#282828]">
-                        {service.deliverables.slice(0, 6).map((item) => (
-                          <li key={item} className="flex items-start gap-2">
-                            <span
-                              className="w-1 h-1 bg-[#C5A04D] shrink-0 mt-2"
-                              aria-hidden="true"
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      {service.deliverables.length > 6 && (
-                        <button
-                          type="button"
-                          onClick={() => setSelectedService(service)}
-                          className="mt-2.5 text-[11px] font-semibold text-[#C5A04D] hover:text-[#171717] transition-colors cursor-pointer"
-                        >
-                          + {service.deliverables.length - 6} more scope items · View all
-                        </button>
-                      )}
-                    </div>
-                  </div>
+        {/* Horizontal scroll carousel on phone/tablet, crisp 4-column box grid on desktop */}
+        <div className="flex lg:grid lg:grid-cols-4 gap-3 lg:gap-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory pb-2 lg:pb-0 thin-scrollbar">
+          {SERVICES_DATA.map((service, idx) => (
+            <motion.button
+              key={service.id}
+              type="button"
+              onClick={() => setSelectedService(service)}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-30px" }}
+              transition={{
+                duration: 0.35,
+                delay: (idx % 4) * 0.04,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="group w-[235px] sm:w-[255px] lg:w-auto shrink-0 snap-start text-left bg-[#F8F6F0] border border-[#171717]/12 hover:border-[#C5A04D] p-4 flex flex-col justify-between transition-colors cursor-pointer"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#171717]/10">
+                  <span className="text-xs font-semibold tracking-widest text-[#C5A04D] tabular-nums">
+                    {service.index}
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#171717]/50 group-hover:text-[#C5A04D] group-hover:translate-x-0.5 transition-all" />
                 </div>
 
-                <div className="px-5 py-4 border-t border-[#171717]/10 flex flex-wrap items-center justify-between gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedService(service)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#171717] hover:text-[#C5A04D] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    Explore Service
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                <h3 className="font-serif text-base sm:text-[17px] font-medium text-[#171717] group-hover:text-[#C5A04D] transition-colors leading-snug">
+                  {service.title}
+                </h3>
 
-                  <a
-                    href={serviceWhatsAppUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#171717] border border-[#171717]/20 hover:border-[#171717] hover:bg-[#171717] hover:text-[#F8F6F0] px-2.5 py-1.5 transition-colors whitespace-nowrap shrink-0"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5" />
-                    WhatsApp Enquiry
-                  </a>
-                </div>
-              </motion.article>
-            );
-          })}
+                <p className="mt-1.5 text-xs text-[#282828]/80 leading-relaxed line-clamp-2">
+                  {service.description}
+                </p>
+              </div>
+
+              <div className="mt-3 pt-2 border-t border-[#171717]/8 flex items-center justify-between text-[11px] font-semibold text-[#171717]">
+                <span className="tabular-nums text-[#282828]/70">
+                  {service.deliverables.length} Deliverables
+                </span>
+                <span className="text-[#C5A04D] group-hover:underline whitespace-nowrap">
+                  View Scope
+                </span>
+              </div>
+            </motion.button>
+          ))}
         </div>
       </div>
 
@@ -173,6 +109,27 @@ export function ServicesSection() {
             </div>
 
             <div className="mt-6 space-y-6">
+              {selectedService.image && (
+                <div className="aspect-[16/9] w-full overflow-hidden bg-[#E8E3D8] border border-[#171717]/10">
+                  <SafeImage
+                    src={selectedService.image}
+                    alt={selectedService.title}
+                    className="w-full h-full object-cover"
+                    fallbackTitle={selectedService.title}
+                  />
+                </div>
+              )}
+
+              {!selectedService.image && selectedService.diagramType && (
+                <div className="aspect-[16/9] w-full overflow-hidden border border-[#171717]/10">
+                  <ArchitecturalDiagram
+                    type={selectedService.diagramType}
+                    label={`${selectedService.index}. ${selectedService.title}`}
+                    className="w-full h-full"
+                  />
+                </div>
+              )}
+
               <div className="space-y-3">
                 <p className="text-base text-[#282828] leading-relaxed">
                   {selectedService.detailedScope.overview}
@@ -185,7 +142,7 @@ export function ServicesSection() {
               </div>
 
               {selectedService.philosophyText && (
-                <div className="bg-[#171717] text-[#F8F6F0] p-5 border-l-4 border-[#C5A04D]">
+                <div className="bg-[#171717] text-[#F8F6F0] p-5 border border-[#C5A04D]/45">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C5A04D] mb-1.5">
                     {selectedService.philosophyLabel || "Our Design Philosophy"}
                   </p>

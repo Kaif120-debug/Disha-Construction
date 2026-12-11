@@ -22,6 +22,7 @@ const CATEGORIES: ProjectCategory[] = [
 
 export function ProjectsSection() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
+  const [showAll, setShowAll] = useState(false);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [activeViewMode, setActiveViewMode] = useState<"gallery" | "floorplan">("gallery");
   const [activeImageIdx, setActiveImageIdx] = useState(0);
@@ -31,6 +32,9 @@ export function ProjectsSection() {
       ? PROJECTS_DATA
       : PROJECTS_DATA.filter((p) => p.category === activeCategory);
 
+  const desktopVisibleProjects =
+    activeCategory === "All" && !showAll ? filteredProjects.slice(0, 6) : filteredProjects;
+
   const openProjectModal = (project: ProjectItem) => {
     setActiveProject(project);
     setActiveViewMode("gallery");
@@ -38,28 +42,27 @@ export function ProjectsSection() {
   };
 
   return (
-    <section id="projects" className="py-16 sm:py-24 lg:py-32 bg-[#F8F6F0] border-b border-[#171717]/10">
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+    <section id="projects" className="py-8 sm:py-10 lg:py-12 bg-[#F8F6F0] border-b border-[#171717]/10">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-2 mb-4 sm:mb-5">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#C5A04D] mb-3">
+            <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#C5A04D] mb-1">
               Design &amp; Project Showcase
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.15] text-[#171717] text-balance">
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-[2.1rem] leading-[1.15] text-[#171717] text-balance">
               Our Work. Our Commitment.
             </h2>
           </div>
 
-          <p className="text-xs sm:text-sm text-[#282828]/85 max-w-md border border-[#171717]/10 bg-[#E8E3D8]/55 px-4 py-3 leading-relaxed">
-            Explore Disha Construction And Consultancy&apos;s architectural house plans, 2D structural
-            working drawings, 3D elevations, luxury interiors, exterior concepts, and active site
-            construction.
+          <p className="text-xs text-[#282828]/85 max-w-md leading-relaxed">
+            Selected 3D elevations, luxury interiors, house plans, and construction work
+            <span className="lg:hidden"> · Swipe cards horizontally</span>.
           </p>
         </div>
 
-        {/* Category Filters */}
+        {/* Category Filters (single horizontal scroll row on mobile, wrapping neatly on desktop) */}
         <div
-          className="flex flex-wrap items-center gap-2 border-b border-[#171717]/10 pb-5 mb-12"
+          className="flex items-center gap-1.5 overflow-x-auto lg:flex-wrap border-b border-[#171717]/10 pb-3 mb-5 thin-scrollbar"
           role="tablist"
           aria-label="Filter projects by category"
         >
@@ -71,8 +74,11 @@ export function ProjectsSection() {
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => setActiveCategory(category)}
-                className={`px-3.5 sm:px-4 py-2 text-xs sm:text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                onClick={() => {
+                  setActiveCategory(category);
+                  setShowAll(false);
+                }}
+                className={`px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive
                     ? "bg-[#171717] text-[#F8F6F0]"
                     : "bg-transparent text-[#282828] hover:text-[#171717] hover:bg-[#E8E3D8]/70"
@@ -84,22 +90,22 @@ export function ProjectsSection() {
           })}
         </div>
 
-        {/* Editorial Portfolio Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Horizontal scroll carousel on phone/tablet, 3-col grid on desktop */}
+        <div className="flex lg:grid lg:grid-cols-3 gap-3.5 lg:gap-5 overflow-x-auto lg:overflow-visible snap-x snap-mandatory pb-2 lg:pb-0 thin-scrollbar">
           {filteredProjects.map((project, idx) => {
-            const isLeadCard = activeCategory === "All" && idx === 0;
             const isContainedPlan = project.imageFit === "contain";
+            const hiddenOnDesktop = !desktopVisibleProjects.some((p) => p.id === project.id);
 
             return (
               <motion.article
                 key={project.id}
                 layout
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.55, delay: (idx % 3) * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                className={`group border border-[#171717]/10 bg-[#F8F6F0] flex flex-col justify-between transition-colors hover:border-[#C5A04D] ${
-                  isLeadCard ? "lg:col-span-2" : ""
+                viewport={{ once: true, margin: "-30px" }}
+                transition={{ duration: 0.35, delay: (idx % 3) * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                className={`group w-[265px] sm:w-[290px] lg:w-auto shrink-0 snap-start border border-[#171717]/10 bg-[#F8F6F0] flex flex-col justify-between transition-colors hover:border-[#C5A04D] ${
+                  hiddenOnDesktop ? "lg:hidden" : ""
                 }`}
               >
                 <button
@@ -108,14 +114,14 @@ export function ProjectsSection() {
                   className="text-left w-full flex-1 flex flex-col cursor-pointer"
                 >
                   <div
-                    className={`w-full overflow-hidden relative ${
-                      isContainedPlan ? "bg-white p-3 border-b border-[#171717]/10" : "bg-[#E8E3D8]"
-                    } ${isLeadCard ? "aspect-[16/10] sm:aspect-[16/9]" : "aspect-[4/3]"}`}
+                    className={`w-full overflow-hidden relative aspect-[4/3] ${
+                      isContainedPlan ? "bg-white p-2.5 border-b border-[#171717]/10" : "bg-[#E8E3D8]"
+                    }`}
                   >
                     <SafeImage
                       src={project.image}
                       alt={`${project.name} — ${project.category}`}
-                      className={`w-full h-full transition-transform duration-700 group-hover:scale-[1.03] ${
+                      className={`w-full h-full transition-transform duration-500 group-hover:scale-[1.03] ${
                         isContainedPlan
                           ? "object-contain"
                           : `object-cover ${project.objectPosition || "object-center"}`
@@ -124,31 +130,31 @@ export function ProjectsSection() {
                     />
                   </div>
 
-                  <div className="p-5 sm:p-7 flex-1 flex flex-col justify-between">
+                  <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
                     <div>
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#282828]/75 mb-2.5">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[#282828]/75 mb-1">
                         <span className="font-semibold text-[#C5A04D]">{project.category}</span>
                         <span aria-hidden="true">·</span>
                         <span>{project.status}</span>
                       </div>
 
-                      <h3 className="font-serif text-xl sm:text-2xl text-[#171717] group-hover:text-[#C5A04D] transition-colors">
+                      <h3 className="font-serif text-base sm:text-lg text-[#171717] group-hover:text-[#C5A04D] transition-colors leading-snug">
                         {project.name}
                       </h3>
 
-                      <p className="mt-2 text-xs text-[#282828]/75 flex items-center gap-1.5">
-                        <MapPin className="w-3.5 h-3.5 text-[#C5A04D] shrink-0" />
-                        <span>{project.configuration}</span>
+                      <p className="mt-1 text-[11px] text-[#282828]/75 flex items-center gap-1">
+                        <MapPin className="w-3 h-3 text-[#C5A04D] shrink-0" />
+                        <span className="truncate">{project.configuration}</span>
                       </p>
 
-                      <p className="mt-3.5 text-sm text-[#282828]/85 leading-relaxed line-clamp-3">
+                      <p className="mt-2 text-xs text-[#282828]/85 leading-relaxed line-clamp-2">
                         {project.description}
                       </p>
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-[#171717]/10 flex items-center justify-between text-[13px] font-semibold text-[#171717]">
+                    <div className="mt-3 pt-2.5 border-t border-[#171717]/10 flex items-center justify-between text-xs font-semibold text-[#171717]">
                       <span>View Project Details</span>
-                      <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </div>
                   </div>
                 </button>
@@ -156,6 +162,18 @@ export function ProjectsSection() {
             );
           })}
         </div>
+
+        {activeCategory === "All" && filteredProjects.length > 6 && (
+          <div className="hidden lg:flex mt-6 justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="inline-flex items-center gap-2 border border-[#171717]/25 hover:border-[#171717] bg-[#F8F6F0] hover:bg-[#171717] hover:text-[#F8F6F0] text-[#171717] text-xs font-semibold tracking-wider uppercase px-6 py-2.5 transition-colors cursor-pointer whitespace-nowrap"
+            >
+              {showAll ? "Show Fewer Projects" : "View All Our Projects"}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Individual Project Detail Modal */}

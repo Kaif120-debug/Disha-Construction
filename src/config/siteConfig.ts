@@ -112,7 +112,7 @@ export const SITE_CONFIG = {
   aboutImage: "/src/assets/images/about_architectural_studio_1796580623181.jpg",
   aboutHeading: "Thoughtful Designs. Strong Foundations. Beautiful Spaces.",
   aboutDescription:
-    "Disha Construction & Consultancy is dedicated to creating exceptional spaces that reflect the vision, lifestyle, and requirements of our clients. From innovative house planning and elegant interior and exterior design to Modern & Premium Villa Design, we offer comprehensive solutions for beautiful, functional, and luxurious living spaces. Our focus is on combining modern aesthetics, comfort, quality, and timeless elegance in every project.",
+    "Disha Construction & Consultancy crafts thoughtful homes, modern interiors, and premium villas tailored to your lifestyle—uniting architectural precision, Vastu harmony, and timeless aesthetics.",
   contact: {
     phoneDisplay: "+91 70045 22371",
     phoneHref: "tel:+917004522371",
@@ -125,9 +125,10 @@ export const SITE_CONFIG = {
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Shiv+Mandir+Road,+In+front+of+Purnia+Furnishing+House,+Beside+Milan+Press,+Purnia,+Bihar+854301",
     socials: {
-      facebook: "https://www.facebook.com/share/1Hv7jG2pbE/",
-      instagram: "", // Pending confirmation of exact Instagram handle
-      instagramNote: "Instagram handle pending confirmation — configure in siteConfig.ts",
+      facebook: "https://facebook.com/DishaConstructionConsultancy",
+      instagram:
+        "https://www.instagram.com/dishaconstructionconsultancy?dmpr=aHk1aWs5eTB4eGdm",
+      instagramNote: "",
     },
   },
   // Populate only when verified company data is supplied
@@ -1300,61 +1301,6 @@ export const OPENING_GALLERY: OpeningPhotoItem[] = [
   },
 ];
 
-export interface ConnectQrItem {
-  id: "google-maps" | "google-reviews" | "facebook" | "instagram";
-  index: string;
-  platform: string;
-  title: string;
-  description: string;
-  qrImage: string;
-  actionLabel: string;
-  href?: string;
-}
-
-export const CONNECT_QR_CHANNELS: ConnectQrItem[] = [
-  {
-    id: "google-maps",
-    index: "01",
-    platform: "Google Maps",
-    title: "Studio Location",
-    description:
-      "Scan to open directions straight to Disha Construction & Consultancy in Purnia, Bihar.",
-    qrImage: "/assets/aistudio/image_e37da716.png",
-    actionLabel: "Open Maps",
-    href: SITE_CONFIG.contact.googleMapsUrl,
-  },
-  {
-    id: "google-reviews",
-    index: "02",
-    platform: "Google Reviews",
-    title: "Rate & Review Us",
-    description:
-      "Scan to read client reviews or share your experience working with our architectural team.",
-    qrImage: "/assets/aistudio/image_4480495f.png",
-    actionLabel: "Enlarge QR",
-  },
-  {
-    id: "facebook",
-    index: "03",
-    platform: "Facebook",
-    title: "Official Facebook Page",
-    description:
-      "Scan to explore site progress updates, completed house plans, and studio news.",
-    qrImage: "/assets/aistudio/image_f4139213.png",
-    actionLabel: "Open Facebook",
-    href: SITE_CONFIG.contact.socials.facebook,
-  },
-  {
-    id: "instagram",
-    index: "04",
-    platform: "Instagram",
-    title: "Design Showcase Reels",
-    description:
-      "Scan to follow our latest 3D front elevations, luxury villas, and modern interiors.",
-    qrImage: "/assets/aistudio/image_db3f4ebb.png",
-    actionLabel: "Enlarge QR",
-  },
-];
 
 
 

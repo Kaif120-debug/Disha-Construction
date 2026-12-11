@@ -48,3 +48,50 @@
 .text-balance {
   text-wrap: balance;
 }
+
+@keyframes studio-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.studio-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: studio-marquee 48s linear infinite;
+}
+
+.studio-marquee-wrap:hover .studio-marquee-track,
+.studio-marquee-wrap:focus-within .studio-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-marquee-wrap {
+    overflow-x: auto;
+  }
+  .studio-marquee-track {
+    animation: none;
+  }
+}
+
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(197, 160, 77, 0.45) transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+  height: 5px;
+  width: 5px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(197, 160, 77, 0.45);
+}

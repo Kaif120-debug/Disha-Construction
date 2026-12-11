@@ -84,30 +84,32 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-24 lg:py-32 bg-[#F8F6F0]">
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <div className="max-w-2xl mb-14">
-          <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#C5A04D] mb-3">
-            Contact Us
-          </p>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.15] text-[#171717] text-balance">
-            Let&apos;s Discuss Your Dream Project.
-          </h2>
-          <p className="mt-4 text-sm sm:text-base text-[#282828]/85 leading-relaxed">
-            Share your plot dimensions, location, and required service below. On submission, your
-            enquiry opens directly in WhatsApp with {SITE_CONFIG.brandName}.
+    <section id="contact" className="py-8 sm:py-10 lg:py-12 bg-[#F8F6F0]">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-2 mb-5">
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#C5A04D] mb-1">
+              Contact Us
+            </p>
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-[2.1rem] leading-[1.15] text-[#171717] text-balance">
+              Let&apos;s Discuss Your Dream Project.
+            </h2>
+          </div>
+          <p className="text-xs text-[#282828]/85 max-w-md leading-relaxed">
+            Share your plot dimensions, location, and service below to open your enquiry directly in
+            WhatsApp with {SITE_CONFIG.brandName}.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+        <div className="grid lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
           {/* Contact Form */}
-          <div className="lg:col-span-7 border border-[#171717]/15 bg-[#F8F6F0] p-5 sm:p-10">
-            <form onSubmit={handleSubmit} noValidate className="space-y-5">
-              <div className="grid sm:grid-cols-2 gap-5">
+          <div className="lg:col-span-7 border border-[#171717]/15 bg-[#F8F6F0] p-4 sm:p-6">
+            <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
+              <div className="grid sm:grid-cols-2 gap-3.5">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-xs font-semibold uppercase tracking-wider text-[#171717]/75 mb-2"
+                    className="block text-[11px] font-semibold uppercase tracking-wider text-[#171717]/75 mb-1"
                   >
                     Name *
                   </label>
@@ -118,7 +120,7 @@ export function ContactSection() {
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="Your full name"
-                    className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-4 py-3 text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D]"
+                    className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-3.5 py-2.5 text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D]"
                   />
                   {errors.name && <p className="text-xs text-red-700 mt-1">{errors.name}</p>}
                 </div>
@@ -126,7 +128,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-mobile"
-                    className="block text-xs font-semibold uppercase tracking-wider text-[#171717]/75 mb-2"
+                    className="block text-[11px] font-semibold uppercase tracking-wider text-[#171717]/75 mb-1"
                   >
                     Mobile Number *
                   </label>
@@ -137,17 +139,17 @@ export function ContactSection() {
                     value={form.mobile}
                     onChange={(e) => setForm({ ...form, mobile: e.target.value })}
                     placeholder="+91 98XXX XXXXX"
-                    className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-4 py-3 text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D] tabular-nums"
+                    className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-3.5 py-2.5 text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D] tabular-nums"
                   />
                   {errors.mobile && <p className="text-xs text-red-700 mt-1">{errors.mobile}</p>}
                 </div>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-5">
+              <div className="grid sm:grid-cols-2 gap-3.5">
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-xs font-semibold uppercase tracking-wider text-[#171717]/75 mb-2"
+                    className="block text-[11px] font-semibold uppercase tracking-wider text-[#171717]/75 mb-1"
                   >
                     Email
                   </label>
@@ -157,7 +159,7 @@ export function ContactSection() {
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     placeholder="you@example.com"
-                    className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-4 py-3 text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D]"
+                    className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-3.5 py-2.5 text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D]"
                   />
                   {errors.email && <p className="text-xs text-red-700 mt-1">{errors.email}</p>}
                 </div>
@@ -165,7 +167,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-service"
-                    className="block text-xs font-semibold uppercase tracking-wider text-[#171717]/75 mb-2"
+                    className="block text-[11px] font-semibold uppercase tracking-wider text-[#171717]/75 mb-1"
                   >
                     Service Required
                   </label>
@@ -173,7 +175,7 @@ export function ContactSection() {
                     id="contact-service"
                     value={form.serviceRequired}
                     onChange={(e) => setForm({ ...form, serviceRequired: e.target.value })}
-                    className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-4 py-3 text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D]"
+                    className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-3.5 py-2.5 text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D]"
                   >
                     <option value="Complete Design & Construction">
                       Complete Design &amp; Construction
@@ -187,11 +189,11 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-5">
+              <div className="grid sm:grid-cols-2 gap-3.5">
                 <div>
                   <label
                     htmlFor="contact-location"
-                    className="block text-xs font-semibold uppercase tracking-wider text-[#171717]/75 mb-2"
+                    className="block text-[11px] font-semibold uppercase tracking-wider text-[#171717]/75 mb-1"
                   >
                     Project Location *
                   </label>
@@ -202,7 +204,7 @@ export function ContactSection() {
                     value={form.location}
                     onChange={(e) => setForm({ ...form, location: e.target.value })}
                     placeholder="Locality / City"
-                    className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-4 py-3 text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D]"
+                    className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-3.5 py-2.5 text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D]"
                   />
                   {errors.location && (
                     <p className="text-xs text-red-700 mt-1">{errors.location}</p>
@@ -212,7 +214,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-plotsize"
-                    className="block text-xs font-semibold uppercase tracking-wider text-[#171717]/75 mb-2"
+                    className="block text-[11px] font-semibold uppercase tracking-wider text-[#171717]/75 mb-1"
                   >
                     Plot Size
                   </label>
@@ -222,7 +224,7 @@ export function ContactSection() {
                     value={form.plotSize}
                     onChange={(e) => setForm({ ...form, plotSize: e.target.value })}
                     placeholder="e.g. 30 × 40 ft or 1,500 sq.ft."
-                    className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-4 py-3 text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D]"
+                    className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-3.5 py-2.5 text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D]"
                   />
                 </div>
               </div>
@@ -230,31 +232,31 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-xs font-semibold uppercase tracking-wider text-[#171717]/75 mb-2"
+                  className="block text-[11px] font-semibold uppercase tracking-wider text-[#171717]/75 mb-1"
                 >
                   Message
                 </label>
                 <textarea
                   id="contact-message"
-                  rows={4}
+                  rows={3}
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   placeholder="Share number of floors, room preferences, Vastu requirements, or timeline..."
-                  className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-4 py-3 text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D]"
+                  className="w-full border border-[#171717]/20 bg-[#F8F6F0] px-3.5 py-2.5 text-sm text-[#171717] focus:outline-none focus:border-[#C5A04D]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#171717] hover:bg-[#282828] text-[#F8F6F0] text-sm font-semibold px-8 py-4 transition-colors cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#171717] hover:bg-[#282828] text-[#F8F6F0] text-xs sm:text-sm font-semibold px-6 py-3 transition-colors cursor-pointer whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4 text-[#C5A04D]" />
                 Send Enquiry on WhatsApp
               </button>
 
               {submittedUrl && (
-                <div className="mt-4 p-4 bg-[#E8E3D8]/75 border border-[#C5A04D] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5 text-xs text-[#171717]">
+                <div className="mt-3 p-3 bg-[#E8E3D8]/75 border border-[#C5A04D] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs text-[#171717]">
                     <CheckCircle2 className="w-4 h-4 text-[#C5A04D] shrink-0" />
                     <span>
                       Your enquiry summary is ready. If WhatsApp did not open automatically, click
@@ -275,11 +277,11 @@ export function ContactSection() {
           </div>
 
           {/* Right Office Info + Socials + Google Maps Placeholder */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-6">
-            <div className="bg-[#E8E3D8]/55 border border-[#171717]/10 p-5 sm:p-9 space-y-6">
-              <h3 className="font-serif text-xl sm:text-2xl text-[#171717]">{SITE_CONFIG.brandName}</h3>
+          <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+            <div className="bg-[#E8E3D8]/55 border border-[#171717]/10 p-4 sm:p-6 space-y-4">
+              <h3 className="font-serif text-xl text-[#171717]">{SITE_CONFIG.brandName}</h3>
 
-              <div className="space-y-4 text-sm text-[#282828]">
+              <div className="space-y-3 text-xs sm:text-sm text-[#282828]">
                 <div className="flex items-start gap-3">
                   <Phone className="w-4 h-4 text-[#C5A04D] mt-1 shrink-0" />
                   <div>
@@ -375,7 +377,7 @@ export function ContactSection() {
             </div>
 
             {/* Google Maps Location Placeholder */}
-            <div className="flex-1 min-h-[200px] border border-[#171717]/15 bg-[#E8E3D8]/75 p-5 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+            <div className="flex-1 min-h-[148px] border border-[#171717]/15 bg-[#E8E3D8]/75 p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
               <div
                 className="absolute inset-0 opacity-20 pointer-events-none"
                 style={{
@@ -389,17 +391,17 @@ export function ContactSection() {
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C5A04D]">
                   Google Maps Location
                 </p>
-                <p className="font-serif text-lg text-[#171717] mt-1">
+                <p className="font-serif text-base sm:text-lg text-[#171717] mt-1">
                   {SITE_CONFIG.contact.mapEmbedLabel}
                 </p>
               </div>
 
-              <div className="relative z-10 mt-6 flex flex-wrap gap-3">
+              <div className="relative z-10 mt-4 flex flex-wrap gap-2.5">
                 <a
                   href={SITE_CONFIG.contact.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#171717] hover:bg-[#282828] px-4 py-2.5 text-xs font-semibold text-[#F8F6F0] transition-colors"
+                  className="inline-flex items-center gap-2 bg-[#171717] hover:bg-[#282828] px-3.5 py-2 text-xs font-semibold text-[#F8F6F0] transition-colors whitespace-nowrap"
                 >
                   <MapPin className="w-3.5 h-3.5 text-[#C5A04D]" />
                   Open in Google Maps
@@ -410,7 +412,7 @@ export function ContactSection() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#F8F6F0] border border-[#171717]/20 hover:border-[#171717] px-4 py-2.5 text-xs font-semibold text-[#171717] transition-colors"
+                  className="inline-flex items-center gap-2 bg-[#F8F6F0] border border-[#171717]/20 hover:border-[#171717] px-3.5 py-2 text-xs font-semibold text-[#171717] transition-colors whitespace-nowrap"
                 >
                   <MessageCircle className="w-3.5 h-3.5 text-[#C5A04D]" />
                   Message on WhatsApp
